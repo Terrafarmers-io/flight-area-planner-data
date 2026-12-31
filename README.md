@@ -19,6 +19,11 @@ What is published (all built by `.github/workflows/publish.yml`):
   charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the
   Copernicus WorldDEM-30. See `dem/LICENSE.txt`. Coarser copies (`dem/o4`, `dem/o16`, `dem/o64`) and a coarse
   layer reaching ~100 km further (`dem/w16`) come from the same source under the same notices.
+- `es/`: drone zones of the four Spanish regions, cut into 1° tiles (`scripts/es_zones.py`, daily): the UAS
+  geographical zones of ENAIRE (Zonas geográficas UAS © ENAIRE, https://drones.enaire.es/; rewritten in the shape
+  of ANAC's file, outlines simplified to ~2 m) and the protected areas and Natura 2000 sites of the Inventario
+  Español del Patrimonio Natural y de la Biodiversidad (IEPNB – MITECO; outlines simplified to ~5 m). Informative
+  only: check ENAIRE's official map before flying; temporary restrictions (NOTAMs) are not included.
 - `anac/zones.json`: the UAS geographical zones published by ANAC, the Portuguese Civil Aviation Authority
   (https://dnt.anac.pt/), copied unchanged once a day. Informative only: check the official ANAC map before flying.
 

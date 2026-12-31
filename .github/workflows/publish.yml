@@ -85,13 +85,30 @@ jobs:
       - name: ANAC UAS zones
         run: |
           mkdir -p site/anac
-          if curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' \
-            && python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d.get('features'), list) and d['features']" /tmp/anac.json; then
+          ok() { python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d.get('features'), list) and d['features']" "$1" 2>/dev/null; }
+          # ANAC's server sometimes refuses (403): try a few times, then keep the copy already published (the
+          # planner shows the date of the data).
+          for i in 1 2 3; do
+            curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' && ok /tmp/anac.json && break
+            rm -f /tmp/anac.json; sleep 60
+          done
+          if [ ! -f /tmp/anac.json ] && curl -fsSL -A "$UA" -o /tmp/anac.json "https://terrafarmers-io.github.io/flight-area-planner-data/anac/zones.json" && ok /tmp/anac.json; then
+            echo "::warning::Could not fetch the ANAC UAS zones; keeping the copy already published."
+          fi
+          if [ -f /tmp/anac.json ] && ok /tmp/anac.json; then
             cp /tmp/anac.json site/anac/zones.json
           else
             rm -rf site/anac
             echo "::warning::Could not fetch the ANAC UAS zones; the planner will say they are not available."
           fi
+      # Spain (the regions after Portugal in regions.txt): ENAIRE's UAS zones (they change on Thursdays, AIRAC) and
+      # the IEPNB protected areas / Natura 2000, cut into 1° tiles. Fetched on every run (daily, light).
+      - name: Spanish drone zones
+        run: |
+          { echo es; for r in $(echo $REGIONS | cut -d' ' -f2-); do sed '1d;$d' "/tmp/geo/$(basename $r).poly"; done; echo END; } > /tmp/geo/es.poly
+          [ -x /tmp/osm-venv/bin/python ] || { python3 -m venv /tmp/osm-venv && /tmp/osm-venv/bin/pip install -q shapely; }
+          /tmp/osm-venv/bin/python scripts/es_zones.py /tmp/geo/es.poly site \
+            || { rm -rf site/es; echo "::warning::Could not build the Spanish drone zones; the planner will say they are not available."; }
       - name: Site files
         run: |
           cp README.md site/README.md
