@@ -48,17 +48,17 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def fetch(url, headers=None, tries=6):
+def fetch(url, headers=None, tries=4, timeout=60):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, **(headers or {})})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 raw = r.read()
             try:
                 return raw.decode('utf-8')
             except UnicodeDecodeError:
                 return raw.decode('iso-8859-15')  # AEMET's data files
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             code = getattr(e, 'code', None)
             if i == tries - 1 or code in (401, 403, 404):
                 raise RuntimeError(f'{url.split("?")[0]}: {code or type(e).__name__}') from None
