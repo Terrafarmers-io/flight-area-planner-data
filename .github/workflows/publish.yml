@@ -1,0 +1,111 @@
+name: Build and publish the data
+
+# Public data for the Flight Area Planner, built here (a public repository: free Actions minutes) and served by
+# GitHub Pages. ANAC's zones every day; the OSM tiles once a week (their cache key is the week); the terrain
+# tiles once (cached until their scripts change).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  UA: flight-area-planner-build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Outlines of the regions
+        run: |
+          set -e
+          # Geofabrik extracts (regions.txt): Portugal first (it takes the tiles along the border), then Spain's.
+          echo "REGIONS=$(grep -v '^#' regions.txt | xargs)" >> "$GITHUB_ENV"
+          REGIONS=$(grep -v '^#' regions.txt | xargs)
+          mkdir -p /tmp/geo
+          for r in $REGIONS; do curl -fsSL -A "$UA" -o "/tmp/geo/$(basename $r).poly" "https://download.geofabrik.de/$r.poly"; done
+          # One outline for the terrain tiles: the sections of all the outlines.
+          { echo fap; for r in $REGIONS; do sed '1d;$d' "/tmp/geo/$(basename $r).poly"; done; echo END; } > /tmp/geo/all.poly
+      - name: Week of the OSM data
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Cached OSM tiles
+        id: osm
+        uses: actions/cache@v6
+        with:
+          path: site/osm
+          key: osm-tiles-${{ steps.week.outputs.week }}-${{ hashFiles('scripts/osm_tiles.py', 'regions.txt') }}
+      - name: Build OSM tiles from the Geofabrik extracts
+        if: steps.osm.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          python3 -m venv /tmp/osm-venv
+          /tmp/osm-venv/bin/pip install -q osmium shapely
+          args=()
+          for r in $REGIONS; do
+            n=$(basename $r)
+            curl -fsSL -A "$UA" -o "/tmp/geo/$n.osm.pbf" "https://download.geofabrik.de/$r-latest.osm.pbf"
+            args+=("/tmp/geo/$n.osm.pbf" "/tmp/geo/$n.poly")
+          done
+          /tmp/osm-venv/bin/python scripts/osm_tiles.py "${args[@]}" site/osm \
+            || { rm -rf site/osm; echo "::warning::Could not build the OSM tiles; the planner will use Overpass."; }
+          rm -f /tmp/geo/*.osm.pbf
+      - name: Cached terrain tiles
+        id: dem
+        uses: actions/cache@v6
+        with:
+          path: site/dem
+          key: dem-tiles-${{ hashFiles('scripts/dem_tiles.py', 'scripts/dem_overviews.py', 'scripts/dem_wide.py', 'regions.txt') }}
+      - name: Build terrain tiles from the Copernicus DEM
+        if: steps.dem.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          python3 -m venv /tmp/dem-venv
+          /tmp/dem-venv/bin/pip install -q rasterio numpy shapely
+          if /tmp/dem-venv/bin/python scripts/dem_tiles.py /tmp/geo/all.poly site/dem; then
+            /tmp/dem-venv/bin/python scripts/dem_overviews.py site/dem
+            /tmp/dem-venv/bin/python scripts/dem_wide.py site/dem/w16 \
+              || { rm -rf site/dem/w16; echo "::warning::Could not build the wide terrain layer."; }
+          else
+            rm -rf site/dem
+            echo "::warning::Could not build the terrain tiles; logistics points will be suggested without relief."
+          fi
+      - name: ANAC UAS zones
+        run: |
+          mkdir -p site/anac
+          if curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' \
+            && python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d.get('features'), list) and d['features']" /tmp/anac.json; then
+            cp /tmp/anac.json site/anac/zones.json
+          else
+            rm -rf site/anac
+            echo "::warning::Could not fetch the ANAC UAS zones; the planner will say they are not available."
+          fi
+      - name: Site files
+        run: |
+          cp README.md site/README.md
+          touch site/.nojekyll
+          du -sh site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

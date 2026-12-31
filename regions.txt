@@ -1,0 +1,6 @@
+# Geofabrik extracts, in order: Portugal first (it takes the tiles along the border), then the Spanish regions.
+europe/portugal
+europe/spain/galicia
+europe/spain/asturias
+europe/spain/castilla-y-leon
+europe/spain/extremadura
