@@ -8,7 +8,8 @@ from the environment (AEMET_API_KEY, a GitHub secret) and is sent only to AEMET,
                               DIR/es/weather/stations.json      (like IPMA's stations.json)
                               DIR/es/weather/observations.json  (like IPMA's observations.json, plus the gust
                                                                  "rajada" and the direction in degrees "dirGraus")
-  es_weather.py forecast DIR  AEMET's forecasts for one municipality per ~0.35° cell (the most populated):
+  es_weather.py forecast DIR  AEMET's forecasts for one municipality per ~0.35° cell (the most populated seat;
+                              municipalities from es_municipalities.json, IGN, CC BY 4.0):
                               DIR/es/weather/places.json        (like IPMA's locations.json; idDistrito 101-104 =
                                                                  Galicia, Asturias, Castilla y León, Extremadura)
                               DIR/es/weather/forecast/<id>.json (like IPMA's aggregate/<id>.json: hourly steps,
@@ -22,6 +23,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -79,7 +81,8 @@ def aemet(path):
     if not key:
         raise RuntimeError('AEMET_API_KEY is not set')
     time.sleep(PAUSE)
-    meta = fetch_json(AEMET + path, {'api_key': key, 'Accept': 'application/json'})
+    # The key in the query (as uavmap does; errors and logs print URLs without their query, never the key).
+    meta = fetch_json(f'{AEMET}{path}?api_key={urllib.parse.quote(key)}', {'Accept': 'application/json'})
     if isinstance(meta, list):
         return meta
     if meta.get('estado') != 200 or not meta.get('datos'):
@@ -315,17 +318,19 @@ def daily_steps(answer):
 
 def forecasts(out):
     base = os.path.join(out, 'es', 'weather')
-    towns = aemet('/maestro/municipios')
+    # AEMET's own list (/maestro/municipios) times out (2026-12-31): the municipalities of the four regions from the
+    # IGN instead (es_municipalities.json next to the workflow: INE code, the seat's name and position, its people).
+    seed = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'es_municipalities.json')
     best = {}
-    for m in towns:
-        code = str(m.get('id', '')).replace('id', '')
-        lat, lon = num(m.get('latitud_dec')), num(m.get('longitud_dec'))
+    for m in load(seed, {}).get('municipios', []):
+        code = str(m.get('id', ''))
+        lat, lon = num(m.get('lat')), num(m.get('lon'))
         if len(code) != 5 or code[:2] not in PROVINCES or lat is None or lon is None:
             continue
         cell = (math.floor(lon / CELL), math.floor(lat / CELL))
-        pop = num(m.get('num_hab')) or 0
+        pop = num(m.get('hab')) or 0
         if cell not in best or pop > best[cell][0]:
-            best[cell] = (pop, code, m.get('nombre', '').strip(), lat, lon)
+            best[cell] = (pop, code, str(m.get('nombre', '')).strip(), lat, lon)
     places = sorted(best.values(), key=lambda x: x[1])
     log(f'{len(places)} forecast places')
     done = []
