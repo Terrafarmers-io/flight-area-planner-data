@@ -12,6 +12,10 @@ on:
         description: Also fetch the forecasts
         type: boolean
         default: true
+      diagnose:
+        description: Only check how AEMET answers (codes and times; the key is never printed)
+        type: boolean
+        default: false
   schedule:
     - cron: '41 * * * *'
 
@@ -30,6 +34,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: main
+      - name: AEMET check
+        if: github.event_name == 'workflow_dispatch' && inputs.diagnose
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          u=https://opendata.aemet.es/opendata/api/maestro/municipios
+          curl -s -o /dev/null -m 90 -w "no key: %{http_code} %{time_total}s\n" -A flight-area-planner-build "$u" || true
+          curl -s -o /tmp/a.json -m 90 -w "with key: %{http_code} %{time_total}s\n" -A flight-area-planner-build -H "api_key: $AEMET_API_KEY" "$u" || true
+          python3 -I -c "import json; d=json.load(open('/tmp/a.json')); print(d if isinstance(d, dict) and 'estado' in d and len(str(d)) < 400 else type(d).__name__)" 2>/dev/null | sed 's/sh\/[A-Za-z0-9]*/sh\/…/' || true
+          curl -s -o /dev/null -m 90 -w "with key, query: %{http_code} %{time_total}s\n" -A flight-area-planner-build "$u?api_key=$AEMET_API_KEY" || true
+          exit 1
       - name: Previous files
         run: |
           git clone -q --depth 1 --branch weather "https://github.com/${GITHUB_REPOSITORY}.git" w 2>/dev/null || mkdir -p w
