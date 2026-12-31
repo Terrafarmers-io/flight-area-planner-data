@@ -1,0 +1,61 @@
+name: Spanish weather
+
+# The weather of the four Spanish regions for the Flight Area Planner (scripts/es_weather.py): readings every hour
+# (AEMET and MeteoGalicia), forecasts twice a day (AEMET). Written to the `weather` branch as a single commit
+# (force-pushed, so no history piles up) and read raw by the page: a Pages deploy of the whole data site every
+# hour would be wasteful. The AEMET key is the AEMET_API_KEY secret, used only here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      forecast:
+        description: Also fetch the forecasts
+        type: boolean
+        default: true
+  schedule:
+    - cron: '41 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - name: Previous files
+        run: |
+          git clone -q --depth 1 --branch weather "https://github.com/${GITHUB_REPOSITORY}.git" w 2>/dev/null || mkdir -p w
+          rm -rf w/.git
+      - name: Readings
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: python3 -I main/scripts/es_weather.py obs w
+      # Forecasts twice a day (AEMET updates them a few times a day): when the last ones are over 11 hours old, or
+      # when asked. By age, not by the hour: GitHub's schedule is often late.
+      - name: Forecasts
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+          ASKED: ${{ github.event_name == 'workflow_dispatch' && inputs.forecast }}
+        run: |
+          stamp=w/es/weather/forecast.time
+          last=$(cat "$stamp" 2>/dev/null || echo 0)
+          if [ "$ASKED" = true ] || [ $(( $(date +%s) - last )) -gt 39600 ]; then
+            if python3 -I main/scripts/es_weather.py forecast w; then date +%s > "$stamp"
+            else echo "::warning::Could not refresh the forecasts; the previous ones stay."; fi
+          fi
+      - name: Publish
+        run: |
+          cd w
+          printf 'Weather of the four Spanish regions for the Flight Area Planner, written every hour by the weather workflow on the main branch. Sources: Agencia Estatal de Meteorología (© AEMET) and MeteoGalicia (Xunta de Galicia).\n' > README.md
+          git init -q -b weather
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Weather $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" weather

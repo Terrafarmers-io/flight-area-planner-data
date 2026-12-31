@@ -24,7 +24,17 @@ What is published (all built by `.github/workflows/publish.yml`):
   of ANAC's file, outlines simplified to ~2 m) and the protected areas and Natura 2000 sites of the Inventario
   Español del Patrimonio Natural y de la Biodiversidad (IEPNB – MITECO; outlines simplified to ~5 m). Informative
   only: check ENAIRE's official map before flying; temporary restrictions (NOTAMs) are not included.
+- `es/fuel.json`: fuel stations and prices of the four Spanish regions (`scripts/es_fuel.py`, daily), from the
+  Geoportal de Gasolineras of the Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO).
 - `anac/zones.json`: the UAS geographical zones published by ANAC, the Portuguese Civil Aviation Authority
   (https://dnt.anac.pt/), copied unchanged once a day. Informative only: check the official ANAC map before flying.
 
 © Terrafarmers · https://www.terrafarmers.io
+
+## Weather branch
+
+The `weather` branch holds the weather of the four Spanish regions, rewritten every hour by
+`.github/workflows/weather.yml` (`scripts/es_weather.py`) as a single commit, and read raw by the planner:
+readings of AEMET's stations (Agencia Estatal de Meteorología, © AEMET) and MeteoGalicia's (Xunta de Galicia),
+the last 24 hours, and AEMET's forecasts for one municipality per ~35 km, refreshed twice a day. The AEMET key is
+the repository secret `AEMET_API_KEY`, used only by that workflow.

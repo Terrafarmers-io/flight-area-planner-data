@@ -109,6 +109,11 @@ jobs:
           [ -x /tmp/osm-venv/bin/python ] || { python3 -m venv /tmp/osm-venv && /tmp/osm-venv/bin/pip install -q shapely; }
           /tmp/osm-venv/bin/python scripts/es_zones.py /tmp/geo/es.poly site \
             || { rm -rf site/es; echo "::warning::Could not build the Spanish drone zones; the planner will say they are not available."; }
+      # Fuel stations and prices of the four Spanish regions (MITECO); the page shows the date of the prices.
+      - name: Spanish fuel prices
+        run: |
+          python3 -I scripts/es_fuel.py site \
+            || { rm -f site/es/fuel.json; echo "::warning::Could not fetch the Spanish fuel prices; the planner will show OSM stations without prices."; }
       - name: Site files
         run: |
           cp README.md site/README.md
