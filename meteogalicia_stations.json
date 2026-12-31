@@ -1,0 +1,1006 @@
+{
+"listaEstacionsMeteo": [
+{
+"idEstacion": 10045,
+"estacion": "Mabegondo",
+"lat": 43.241367,
+"lon": -8.262225
+},
+{
+"idEstacion": 10046,
+"estacion": "Marco da Curra",
+"lat": 43.343082,
+"lon": -7.8944
+},
+{
+"idEstacion": 10047,
+"estacion": "Pedro Murias",
+"lat": 43.540714,
+"lon": -7.083024
+},
+{
+"idEstacion": 10048,
+"estacion": "O Invernadeiro",
+"lat": 42.11956,
+"lon": -7.344628
+},
+{
+"idEstacion": 10049,
+"estacion": "Corrubedo",
+"lat": 42.555164,
+"lon": -9.028601
+},
+{
+"idEstacion": 10050,
+"estacion": "CIS Ferrol",
+"lat": 43.491467,
+"lon": -8.252274
+},
+{
+"idEstacion": 10052,
+"estacion": "Muralla",
+"lat": 42.745583,
+"lon": -8.776306
+},
+{
+"idEstacion": 10053,
+"estacion": "Campus Lugo",
+"lat": 42.992695,
+"lon": -7.546897
+},
+{
+"idEstacion": 10055,
+"estacion": "Guitiriz-Mirador",
+"lat": 43.226593,
+"lon": -7.783072
+},
+{
+"idEstacion": 10056,
+"estacion": "Marroxo",
+"lat": 42.473194,
+"lon": -7.501777
+},
+{
+"idEstacion": 10057,
+"estacion": "Alto do Rodicio",
+"lat": 42.298744,
+"lon": -7.590657
+},
+{
+"idEstacion": 10058,
+"estacion": "Verín-Vilamaior",
+"lat": 41.97433,
+"lon": -7.398772
+},
+{
+"idEstacion": 10060,
+"estacion": "Monte Aloia",
+"lat": 42.0786,
+"lon": -8.679444
+},
+{
+"idEstacion": 10061,
+"estacion": "Mouriscade",
+"lat": 42.614384,
+"lon": -8.137295
+},
+{
+"idEstacion": 10062,
+"estacion": "Ancares",
+"lat": 42.820778,
+"lon": -6.922902
+},
+{
+"idEstacion": 10064,
+"estacion": "Lourizán",
+"lat": 42.40924,
+"lon": -8.664094
+},
+{
+"idEstacion": 10067,
+"estacion": "Castrove",
+"lat": 42.458405,
+"lon": -8.722065
+},
+{
+"idEstacion": 10085,
+"estacion": "Corón",
+"lat": 42.580074,
+"lon": -8.804707
+},
+{
+"idEstacion": 10086,
+"estacion": "Fornelos de Montes",
+"lat": 42.315304,
+"lon": -8.400214
+},
+{
+"idEstacion": 10087,
+"estacion": "Fontecada",
+"lat": 42.968616,
+"lon": -8.868301
+},
+{
+"idEstacion": 10088,
+"estacion": "Fragavella",
+"lat": 43.454594,
+"lon": -7.446248
+},
+{
+"idEstacion": 10089,
+"estacion": "Melide",
+"lat": 42.907383,
+"lon": -7.982653
+},
+{
+"idEstacion": 10091,
+"estacion": "Castro Vicaludo",
+"lat": 41.99327,
+"lon": -8.864355
+},
+{
+"idEstacion": 10092,
+"estacion": "Punta Candieira",
+"lat": 43.70426,
+"lon": -8.052468
+},
+{
+"idEstacion": 10093,
+"estacion": "Malpica",
+"lat": 43.336,
+"lon": -8.836423
+},
+{
+"idEstacion": 10094,
+"estacion": "Olas",
+"lat": 43.12481,
+"lon": -8.279388
+},
+{
+"idEstacion": 10095,
+"estacion": "Sergude",
+"lat": 42.822826,
+"lon": -8.461246
+},
+{
+"idEstacion": 10096,
+"estacion": "Río do Sol",
+"lat": 43.095192,
+"lon": -8.69099
+},
+{
+"idEstacion": 10097,
+"estacion": "Serra da Faladoira",
+"lat": 43.59178,
+"lon": -7.788782
+},
+{
+"idEstacion": 10098,
+"estacion": "Abradelo",
+"lat": 42.747143,
+"lon": -7.24874
+},
+{
+"idEstacion": 10099,
+"estacion": "Bóveda",
+"lat": 42.64761,
+"lon": -7.476274
+},
+{
+"idEstacion": 10100,
+"estacion": "Conchada",
+"lat": 42.492397,
+"lon": -7.275823
+},
+{
+"idEstacion": 10101,
+"estacion": "Corno do Boi",
+"lat": 43.0374,
+"lon": -7.892649
+},
+{
+"idEstacion": 10102,
+"estacion": "Courel",
+"lat": 42.59468,
+"lon": -7.192392
+},
+{
+"idEstacion": 10103,
+"estacion": "Foz",
+"lat": 43.558243,
+"lon": -7.278138
+},
+{
+"idEstacion": 10104,
+"estacion": "Penedo do Galo ",
+"lat": 43.660763,
+"lon": -7.562965
+},
+{
+"idEstacion": 10105,
+"estacion": "Pol",
+"lat": 43.162598,
+"lon": -7.282577
+},
+{
+"idEstacion": 10106,
+"estacion": "A Pontenova",
+"lat": 43.339153,
+"lon": -7.168036
+},
+{
+"idEstacion": 10107,
+"estacion": "Sambreixo",
+"lat": 43.14569,
+"lon": -7.791122
+},
+{
+"idEstacion": 10108,
+"estacion": "Portomarín",
+"lat": 42.813114,
+"lon": -7.620155
+},
+{
+"idEstacion": 10109,
+"estacion": "Amiudal",
+"lat": 42.414585,
+"lon": -8.238242
+},
+{
+"idEstacion": 10110,
+"estacion": "Baltar",
+"lat": 41.94622,
+"lon": -7.708379
+},
+{
+"idEstacion": 10111,
+"estacion": "Entrimo",
+"lat": 41.944828,
+"lon": -8.106171
+},
+{
+"idEstacion": 10112,
+"estacion": "Gandarela",
+"lat": 42.173622,
+"lon": -7.968152
+},
+{
+"idEstacion": 10113,
+"estacion": "Monte Medo",
+"lat": 42.23335,
+"lon": -7.629124
+},
+{
+"idEstacion": 10114,
+"estacion": "As Petarelas",
+"lat": 42.46311,
+"lon": -6.929479
+},
+{
+"idEstacion": 10115,
+"estacion": "Serra do Eixe",
+"lat": 42.355392,
+"lon": -7.008639
+},
+{
+"idEstacion": 10116,
+"estacion": "Viana do Bolo",
+"lat": 42.16304,
+"lon": -7.089615
+},
+{
+"idEstacion": 10117,
+"estacion": "San Xoán de Río",
+"lat": 42.393867,
+"lon": -7.297161
+},
+{
+"idEstacion": 10118,
+"estacion": "Burela",
+"lat": 43.644855,
+"lon": -7.374807
+},
+{
+"idEstacion": 10119,
+"estacion": "Xurés",
+"lat": 41.903606,
+"lon": -7.971908
+},
+{
+"idEstacion": 10121,
+"estacion": "Rebordelo",
+"lat": 42.467537,
+"lon": -8.502887
+},
+{
+"idEstacion": 10122,
+"estacion": "Serra do Faro",
+"lat": 42.579758,
+"lon": -7.933075
+},
+{
+"idEstacion": 10124,
+"estacion": "Santiago-EOAS",
+"lat": 42.87596,
+"lon": -8.559434
+},
+{
+"idEstacion": 10125,
+"estacion": "Illas Cíes",
+"lat": 42.2139,
+"lon": -8.906
+},
+{
+"idEstacion": 10126,
+"estacion": "Ons",
+"lat": 42.382084,
+"lon": -8.936188
+},
+{
+"idEstacion": 10127,
+"estacion": "Caldas de Reis",
+"lat": 42.595306,
+"lon": -8.618997
+},
+{
+"idEstacion": 10129,
+"estacion": "Sanxenxo",
+"lat": 42.40308,
+"lon": -8.798792
+},
+{
+"idEstacion": 10130,
+"estacion": "Lardeira",
+"lat": 42.375187,
+"lon": -6.783357
+},
+{
+"idEstacion": 10131,
+"estacion": "Cabeza de Manzaneda",
+"lat": 42.26016,
+"lon": -7.298315
+},
+{
+"idEstacion": 10132,
+"estacion": "O Cebreiro",
+"lat": 42.707104,
+"lon": -7.047078
+},
+{
+"idEstacion": 10133,
+"estacion": "Xesteiras",
+"lat": 42.675583,
+"lon": -8.586177
+},
+{
+"idEstacion": 10134,
+"estacion": "Sálvora-Pazo",
+"lat": 42.47135,
+"lon": -9.005851
+},
+{
+"idEstacion": 10135,
+"estacion": "Lira",
+"lat": 42.795036,
+"lon": -9.126011
+},
+{
+"idEstacion": 10136,
+"estacion": "O Xipro",
+"lat": 43.17712,
+"lon": -7.047859
+},
+{
+"idEstacion": 10137,
+"estacion": "Ventosa",
+"lat": 42.955997,
+"lon": -6.915305
+},
+{
+"idEstacion": 10138,
+"estacion": "Xares",
+"lat": 42.207813,
+"lon": -6.89256
+},
+{
+"idEstacion": 10139,
+"estacion": "Coto Muiño",
+"lat": 43.02887,
+"lon": -8.974911
+},
+{
+"idEstacion": 10141,
+"estacion": "Aldea Nova",
+"lat": 43.562504,
+"lon": -8.132825
+},
+{
+"idEstacion": 10142,
+"estacion": "Vigo",
+"lat": 42.225945,
+"lon": -8.713502
+},
+{
+"idEstacion": 10144,
+"estacion": "Arzúa",
+"lat": 42.931965,
+"lon": -8.17469
+},
+{
+"idEstacion": 10146,
+"estacion": "Castro R. de Lea",
+"lat": 43.155926,
+"lon": -7.485878
+},
+{
+"idEstacion": 10147,
+"estacion": "Cariño",
+"lat": 43.7383,
+"lon": -7.88011
+},
+{
+"idEstacion": 10148,
+"estacion": "Ourense",
+"lat": 42.343487,
+"lon": -7.848846
+},
+{
+"idEstacion": 10153,
+"estacion": "A Gándara",
+"lat": 43.10812,
+"lon": -9.056941
+},
+{
+"idEstacion": 10154,
+"estacion": "O Viso",
+"lat": 42.3207,
+"lon": -8.601872
+},
+{
+"idEstacion": 10155,
+"estacion": "Ourense-Estacións",
+"lat": 42.353004,
+"lon": -7.877898
+},
+{
+"idEstacion": 10156,
+"estacion": "Pontevedra-Campolongo",
+"lat": 42.425896,
+"lon": -8.643984
+},
+{
+"idEstacion": 10157,
+"estacion": "Coruña-Torre de Hércules",
+"lat": 43.382763,
+"lon": -8.409202
+},
+{
+"idEstacion": 10158,
+"estacion": "Lalín",
+"lat": 42.656265,
+"lon": -8.107154
+},
+{
+"idEstacion": 10161,
+"estacion": "Vigo-Campus",
+"lat": 42.169926,
+"lon": -8.686054
+},
+{
+"idEstacion": 10162,
+"estacion": "Borreiros",
+"lat": 43.630886,
+"lon": -7.630877
+},
+{
+"idEstacion": 10163,
+"estacion": "Forcarei",
+"lat": 42.610943,
+"lon": -8.370965
+},
+{
+"idEstacion": 10164,
+"estacion": "Riotorto",
+"lat": 43.35174,
+"lon": -7.265628
+},
+{
+"idEstacion": 10165,
+"estacion": "Atios",
+"lat": 42.145294,
+"lon": -8.61188
+},
+{
+"idEstacion": 10166,
+"estacion": "Gargamala",
+"lat": 42.246513,
+"lon": -8.454067
+},
+{
+"idEstacion": 10167,
+"estacion": "Santa Cruz",
+"lat": 43.54419,
+"lon": -7.45192
+},
+{
+"idEstacion": 10168,
+"estacion": "Cospeito",
+"lat": 43.24025,
+"lon": -7.555116
+},
+{
+"idEstacion": 10169,
+"estacion": "Baiona",
+"lat": 42.1155,
+"lon": -8.837179
+},
+{
+"idEstacion": 10170,
+"estacion": "Serra Vacaloura",
+"lat": 42.816715,
+"lon": -7.750347
+},
+{
+"idEstacion": 10171,
+"estacion": "Monforte",
+"lat": 42.513783,
+"lon": -7.523145
+},
+{
+"idEstacion": 10172,
+"estacion": "San Nomedio",
+"lat": 42.133602,
+"lon": -8.412954
+},
+{
+"idEstacion": 10173,
+"estacion": "O Xistral",
+"lat": 43.46013,
+"lon": -7.592832
+},
+{
+"idEstacion": 10174,
+"estacion": "Feiranova-Santaballa",
+"lat": 43.327644,
+"lon": -7.716561
+},
+{
+"idEstacion": 10175,
+"estacion": "Pazos de Borbén",
+"lat": 42.297,
+"lon": -8.527
+},
+{
+"idEstacion": 10176,
+"estacion": "Cee-Brens",
+"lat": 42.94625,
+"lon": -9.184586
+},
+{
+"idEstacion": 10177,
+"estacion": "Sobrada",
+"lat": 42.01846,
+"lon": -8.673485
+},
+{
+"idEstacion": 10178,
+"estacion": "O Fieitoso",
+"lat": 42.6864,
+"lon": -8.824
+},
+{
+"idEstacion": 10201,
+"estacion": "Alto do Poio",
+"lat": 42.7123,
+"lon": -7.125666
+},
+{
+"idEstacion": 10202,
+"estacion": "Alto do Faro",
+"lat": 42.669987,
+"lon": -7.887967
+},
+{
+"idEstacion": 10204,
+"estacion": "Casaio",
+"lat": 42.340588,
+"lon": -6.765224
+},
+{
+"idEstacion": 10500,
+"estacion": "Verín-Vilela",
+"lat": 41.95301,
+"lon": -7.439182
+},
+{
+"idEstacion": 10501,
+"estacion": "Vilarmaior",
+"lat": 42.712383,
+"lon": -7.955572
+},
+{
+"idEstacion": 10505,
+"estacion": "Rozas",
+"lat": 43.112484,
+"lon": -7.466805
+},
+{
+"idEstacion": 10506,
+"estacion": "Lobios",
+"lat": 41.894962,
+"lon": -8.091654
+},
+{
+"idEstacion": 10508,
+"estacion": "Montaos",
+"lat": 43.035683,
+"lon": -8.424499
+},
+{
+"idEstacion": 10509,
+"estacion": "Bordel",
+"lat": 43.21167,
+"lon": -8.343334
+},
+{
+"idEstacion": 10510,
+"estacion": "Abelleira",
+"lat": 42.8064,
+"lon": -9.022
+},
+{
+"idEstacion": 10512,
+"estacion": "O Sisto",
+"lat": 42.6197,
+"lon": -8.06
+},
+{
+"idEstacion": 10513,
+"estacion": "Becerreá-Agüeira",
+"lat": 42.8332,
+"lon": -7.127
+},
+{
+"idEstacion": 10514,
+"estacion": "Vigo-Navia",
+"lat": 42.2139,
+"lon": -8.756
+},
+{
+"idEstacion": 10515,
+"estacion": "Nigrán-Panasco",
+"lat": 42.1399,
+"lon": -8.809
+},
+{
+"idEstacion": 10516,
+"estacion": "IES Escolas Proval",
+"lat": 42.114,
+"lon": -8.779
+},
+{
+"idEstacion": 10517,
+"estacion": "Vilanova-San Xoán",
+"lat": 43.3786,
+"lon": -8.198
+},
+{
+"idEstacion": 10800,
+"estacion": "Camariñas",
+"lat": 43.124447,
+"lon": -9.178318
+},
+{
+"idEstacion": 10905,
+"estacion": "Cabo Udra",
+"lat": 42.3396,
+"lon": -8.833798
+},
+{
+"idEstacion": 10906,
+"estacion": "Cangas-Porto",
+"lat": 42.260456,
+"lon": -8.782575
+},
+{
+"idEstacion": 14000,
+"estacion": "Coruña-Dique",
+"lat": 43.36506,
+"lon": -8.374706
+},
+{
+"idEstacion": 14001,
+"estacion": "Porto de Vigo",
+"lat": 42.24167,
+"lon": -8.727587
+},
+{
+"idEstacion": 14003,
+"estacion": "Punta Langosteira",
+"lat": 43.34723,
+"lon": -8.531179
+},
+{
+"idEstacion": 14005,
+"estacion": "Porto de Marín",
+"lat": 42.39707,
+"lon": -8.69362
+},
+{
+"idEstacion": 19001,
+"estacion": "Rus",
+"lat": 43.15616,
+"lon": -8.685357
+},
+{
+"idEstacion": 19003,
+"estacion": "Pazo de Galegos",
+"lat": 42.78478,
+"lon": -8.434715
+},
+{
+"idEstacion": 19004,
+"estacion": "O Val",
+"lat": 43.554344,
+"lon": -8.203325
+},
+{
+"idEstacion": 19005,
+"estacion": "Guísamo",
+"lat": 43.307995,
+"lon": -8.276487
+},
+{
+"idEstacion": 19008,
+"estacion": "Paramos",
+"lat": 43.00191,
+"lon": -8.6992
+},
+{
+"idEstacion": 19010,
+"estacion": "Lesende",
+"lat": 42.80141,
+"lon": -8.836885
+},
+{
+"idEstacion": 19011,
+"estacion": "Costa",
+"lat": 42.7965,
+"lon": -8.716
+},
+{
+"idEstacion": 19014,
+"estacion": "Vilamor",
+"lat": 43.45692,
+"lon": -7.340111
+},
+{
+"idEstacion": 19015,
+"estacion": "Labrada",
+"lat": 43.405445,
+"lon": -7.502042
+},
+{
+"idEstacion": 19018,
+"estacion": "Fontaneira",
+"lat": 43.031902,
+"lon": -7.187797
+},
+{
+"idEstacion": 19020,
+"estacion": "Morelle",
+"lat": 42.79668,
+"lon": -7.381559
+},
+{
+"idEstacion": 19021,
+"estacion": "San Fiz",
+"lat": 42.614433,
+"lon": -7.718322
+},
+{
+"idEstacion": 19022,
+"estacion": "Míllara",
+"lat": 42.53537,
+"lon": -7.70489
+},
+{
+"idEstacion": 19023,
+"estacion": "San Clodio",
+"lat": 42.463108,
+"lon": -7.287173
+},
+{
+"idEstacion": 19024,
+"estacion": "Olveda",
+"lat": 42.72039,
+"lon": -7.831607
+},
+{
+"idEstacion": 19025,
+"estacion": "Lourenzá",
+"lat": 43.43727,
+"lon": -7.279275
+},
+{
+"idEstacion": 19026,
+"estacion": "EVEGA Leiro",
+"lat": 42.359207,
+"lon": -8.118451
+},
+{
+"idEstacion": 19027,
+"estacion": "Xinzo",
+"lat": 42.101776,
+"lon": -7.717683
+},
+{
+"idEstacion": 19030,
+"estacion": "Larouco",
+"lat": 42.346,
+"lon": -7.153
+},
+{
+"idEstacion": 19031,
+"estacion": "Pazo de Fontefiz",
+"lat": 42.42953,
+"lon": -7.836478
+},
+{
+"idEstacion": 19032,
+"estacion": "Prado",
+"lat": 42.31235,
+"lon": -8.066759
+},
+{
+"idEstacion": 19033,
+"estacion": "Ponte Boga",
+"lat": 42.38756,
+"lon": -7.431971
+},
+{
+"idEstacion": 19037,
+"estacion": "Corzos",
+"lat": 42.211124,
+"lon": -6.991786
+},
+{
+"idEstacion": 19038,
+"estacion": "Laza",
+"lat": 42.067226,
+"lon": -7.472491
+},
+{
+"idEstacion": 19039,
+"estacion": "Riós",
+"lat": 41.98036,
+"lon": -7.285618
+},
+{
+"idEstacion": 19040,
+"estacion": "A Trabe",
+"lat": 41.898197,
+"lon": -7.188015
+},
+{
+"idEstacion": 19041,
+"estacion": "A Mezquita",
+"lat": 42.01746,
+"lon": -7.048907
+},
+{
+"idEstacion": 19042,
+"estacion": "Calvos",
+"lat": 41.961655,
+"lon": -7.895386
+},
+{
+"idEstacion": 19044,
+"estacion": "Remuíño",
+"lat": 42.23986,
+"lon": -8.130865
+},
+{
+"idEstacion": 19045,
+"estacion": "A Granxa",
+"lat": 42.180405,
+"lon": -8.524929
+},
+{
+"idEstacion": 19046,
+"estacion": "Tremoedo",
+"lat": 42.539917,
+"lon": -8.784433
+},
+{
+"idEstacion": 19047,
+"estacion": "As Eiras",
+"lat": 41.938732,
+"lon": -8.789739
+},
+{
+"idEstacion": 19048,
+"estacion": "Cequeliños",
+"lat": 42.134094,
+"lon": -8.263586
+},
+{
+"idEstacion": 19050,
+"estacion": "Camanzo",
+"lat": 42.77911,
+"lon": -8.318691
+},
+{
+"idEstacion": 19054,
+"estacion": "Entenza",
+"lat": 42.069332,
+"lon": -8.562408
+},
+{
+"idEstacion": 19056,
+"estacion": "Torrequintáns",
+"lat": 42.53713,
+"lon": -8.716114
+},
+{
+"idEstacion": 19057,
+"estacion": "Meder",
+"lat": 42.11854,
+"lon": -8.442646
+},
+{
+"idEstacion": 19066,
+"estacion": "Barrantes",
+"lat": 42.497288,
+"lon": -8.763514
+},
+{
+"idEstacion": 19068,
+"estacion": "Simes",
+"lat": 42.436275,
+"lon": -8.774661
+},
+{
+"idEstacion": 19069,
+"estacion": "A Lanzada",
+"lat": 42.45738,
+"lon": -8.876006
+},
+{
+"idEstacion": 19070,
+"estacion": "A Armenteira",
+"lat": 42.468124,
+"lon": -8.742008
+},
+{
+"idEstacion": 19071,
+"estacion": "Ordes",
+"lat": 43.06872,
+"lon": -8.412142
+},
+{
+"idEstacion": 19072,
+"estacion": "Ponte Caldelas",
+"lat": 42.39316,
+"lon": -8.506196
+},
+{
+"idEstacion": 19073,
+"estacion": "A Portela",
+"lat": 42.420258,
+"lon": -7.02708
+},
+{
+"idEstacion": 19074,
+"estacion": "Xabrega",
+"lat": 42.411137,
+"lon": -7.634422
+},
+{
+"idEstacion": 50500,
+"estacion": "Santiago-San Lázaro",
+"lat": 42.88659,
+"lon": -8.521138
+}
+]
+}

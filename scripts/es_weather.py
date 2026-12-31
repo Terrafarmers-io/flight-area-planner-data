@@ -48,7 +48,7 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def fetch(url, headers=None, tries=4):
+def fetch(url, headers=None, tries=6):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, **(headers or {})})
@@ -62,7 +62,7 @@ def fetch(url, headers=None, tries=4):
             code = getattr(e, 'code', None)
             if i == tries - 1 or code in (401, 403, 404):
                 raise RuntimeError(f'{url.split("?")[0]}: {code or type(e).__name__}') from None
-            time.sleep(20 if code == 429 else 5)
+            time.sleep(30 if code in (429, 500, 502, 503, 504) else 5)
 
 
 def fetch_json(url, headers=None):
@@ -161,8 +161,27 @@ def mg_list(url, key, tries=5):
     raise RuntimeError(f'{url}: empty')
 
 
+def mg_where(stations):
+    """MeteoGalicia's station positions: its list (often refused), else the ones we already have, else the copy
+    kept next to the workflow (meteogalicia_stations.json; stations seldom move)."""
+    where = {}
+    seed = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'meteogalicia_stations.json')
+    for s in load(seed, {}).get('listaEstacionsMeteo', []):
+        where[s['idEstacion']] = s
+    for sid, f in stations.items():
+        if sid.startswith('es-mg-'):
+            lon, lat = f['geometry']['coordinates']
+            where[int(sid[6:])] = {'lat': lat, 'lon': lon}
+    try:
+        for s in mg_list(MG_LIST, 'listaEstacionsMeteo', tries=3):
+            where[s['idEstacion']] = s
+    except RuntimeError as e:
+        log(f'{e}; using the known positions')
+    return where
+
+
 def mg_readings(stations, obs):
-    where = {s['idEstacion']: s for s in mg_list(MG_LIST, 'listaEstacionsMeteo')}
+    where = mg_where(stations)
     n = 0
     for s in mg_list(MG_NOW, 'listUltimos10min'):
         info = where.get(s.get('idEstacion'))
