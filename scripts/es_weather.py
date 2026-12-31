@@ -8,7 +8,7 @@ from the environment (AEMET_API_KEY, a GitHub secret) and is sent only to AEMET,
                               DIR/es/weather/stations.json      (like IPMA's stations.json)
                               DIR/es/weather/observations.json  (like IPMA's observations.json, plus the gust
                                                                  "rajada" and the direction in degrees "dirGraus")
-  es_weather.py forecast DIR  AEMET's forecasts for one municipality per ~0.35° cell (the most populated seat;
+  es_weather.py forecast DIR  AEMET's forecasts (a rolling refresh, oldest first, ≤ 12 min a run) for one municipality per ~0.35° cell (the most populated seat;
                               municipalities from es_municipalities.json, IGN, CC BY 4.0):
                               DIR/es/weather/places.json        (like IPMA's locations.json; idDistrito 101-104 =
                                                                  Galicia, Asturias, Castilla y León, Extremadura)
@@ -43,6 +43,7 @@ PROVINCES = {
 CELL = 0.35  # degrees: one forecast place per cell
 PLACE_ID = 90_000_000  # + the INE code: never an IPMA globalIdLocal
 KEEP_H = 24
+BUDGET_S = 12 * 60  # forecast refresh time per run
 PAUSE = 1.4  # seconds between AEMET requests (its limit is about 40-50 a minute)
 
 
@@ -333,28 +334,39 @@ def forecasts(out):
             best[cell] = (pop, code, str(m.get('nombre', '')).strip(), lat, lon)
     places = sorted(best.values(), key=lambda x: x[1])
     log(f'{len(places)} forecast places')
-    done = []
-    for pop, code, name, lat, lon in places:
+    # A rolling refresh (all of them take ~50 min): the oldest first, for at most BUDGET_S per run, so every run
+    # ends in time to publish and each forecast is renewed every few hours.
+    times_path = os.path.join(base, 'forecast_times.json')
+    times = load(times_path, {})
+    start = time.monotonic()
+    order = sorted(places, key=lambda p: times.get(p[1], 0))
+    fresh = 0
+    for pop, code, name, lat, lon in order:
+        if time.monotonic() - start > BUDGET_S:
+            break
         pid = PLACE_ID + int(code)
         try:
             steps = hourly_steps(aemet(f'/prediccion/especifica/municipio/horaria/{code}'))
             days = daily_steps(aemet(f'/prediccion/especifica/municipio/diaria/{code}'))
         except Exception as e:  # noqa: BLE001 - keep the previous file of this place
             log(f'{code} {name}: {e}')
-            if os.path.exists(os.path.join(base, 'forecast', f'{pid}.json')):
-                done.append((pid, code, name, lat, lon))
             continue
         if steps or days:
             save(os.path.join(base, 'forecast', f'{pid}.json'), steps + days)
-            done.append((pid, code, name, lat, lon))
+            times[code] = int(time.time())
+            fresh += 1
+    save(times_path, times)
+    done = [(PLACE_ID + int(code), code, name, lat, lon) for pop, code, name, lat, lon in places
+            if os.path.exists(os.path.join(base, 'forecast', f'{PLACE_ID + int(code)}.json'))]
+    log(f'{fresh} forecasts refreshed, {len(done)} of {len(places)} places have one')
     if not done:
         raise SystemExit('no forecasts')
     save(os.path.join(base, 'places.json'), [
         {'globalIdLocal': pid, 'local': name, 'latitude': f'{lat:.4f}', 'longitude': f'{lon:.4f}', 'idDistrito': PROVINCES[code[:2]]}
         for pid, code, name, lat, lon in done
     ])
-    log(f'{len(done)} forecasts written')
-
+    if not fresh:
+        raise SystemExit('no forecast refreshed')
 
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] not in ('obs', 'forecast'):

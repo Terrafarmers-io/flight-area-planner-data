@@ -1,7 +1,7 @@
 name: Spanish weather
 
 # The weather of the four Spanish regions for the Flight Area Planner (scripts/es_weather.py): readings every hour
-# (AEMET and MeteoGalicia), forecasts twice a day (AEMET). Written to the `weather` branch as a single commit
+# (AEMET and MeteoGalicia), forecasts (AEMET, the oldest refreshed every run). Written to the `weather` branch as a single commit
 # (force-pushed, so no history piles up) and read raw by the page: a Pages deploy of the whole data site every
 # hour would be wasteful. The AEMET key is the AEMET_API_KEY secret, used only here.
 
@@ -53,19 +53,13 @@ jobs:
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
         run: python3 -I main/scripts/es_weather.py obs w
-      # Forecasts twice a day (AEMET updates them a few times a day): when the last ones are over 11 hours old, or
-      # when asked. By age, not by the hour: GitHub's schedule is often late.
+      # Forecasts: every run refreshes the oldest ones for up to 12 minutes (all of them would take ~50), so each
+      # is renewed every few hours; AEMET updates them a few times a day.
       - name: Forecasts
+        if: github.event_name != 'workflow_dispatch' || inputs.forecast
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
-          ASKED: ${{ github.event_name == 'workflow_dispatch' && inputs.forecast }}
-        run: |
-          stamp=w/es/weather/forecast.time
-          last=$(cat "$stamp" 2>/dev/null || echo 0)
-          if [ "$ASKED" = true ] || [ $(( $(date +%s) - last )) -gt 39600 ]; then
-            if python3 -I main/scripts/es_weather.py forecast w; then date +%s > "$stamp"
-            else echo "::warning::Could not refresh the forecasts; the previous ones stay."; fi
-          fi
+        run: python3 -I main/scripts/es_weather.py forecast w || echo "::warning::Could not refresh the forecasts; the previous ones stay."
       - name: Publish
         run: |
           cd w

@@ -36,5 +36,5 @@ What is published (all built by `.github/workflows/publish.yml`):
 The `weather` branch holds the weather of the four Spanish regions, rewritten every hour by
 `.github/workflows/weather.yml` (`scripts/es_weather.py`) as a single commit, and read raw by the planner:
 readings of AEMET's stations (Agencia Estatal de Meteorología, © AEMET) and MeteoGalicia's (Xunta de Galicia),
-the last 24 hours, and AEMET's forecasts for one municipality per ~35 km, refreshed twice a day. The AEMET key is
+the last 24 hours, and AEMET's forecasts for one municipality per ~35 km, the oldest refreshed every hour (each renewed every few hours). The AEMET key is
 the repository secret `AEMET_API_KEY`, used only by that workflow.
