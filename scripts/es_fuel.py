@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuel stations and today's prices of the four Spanish regions (§9.14), for the Flight Area Planner's data site.
 
-From MITECO's open REST service (Geoportal de Gasolineras, Ministerio para la Transición Ecológica y el Reto
+From MITECO's open REST service (energia.serviciosmin.gob.es) (Geoportal de Gasolineras, Ministerio para la Transición Ecológica y el Reto
 Demográfico: every station must report its prices), one request per region. Writes es/fuel.json:
 
   {"date": "YYYY-MM-DD HH:MM", "source": "...", "stations": [[id, lat, lon, brand, address, g95, diesel, g95premium,
@@ -17,9 +17,11 @@ import sys
 import time
 import urllib.request
 
-BASE = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroCCAA/'
-# INE codes of the autonomous communities: Asturias, Castilla y León, Extremadura, Galicia.
-CCAA = ['03', '07', '11', '12']
+# The service moved from sedeaplicaciones.minetur.gob.es (down since late December 2026) to this host.
+BASE = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroCCAA/'
+# MITECO's own ids of the autonomous communities (Listados/ComunidadesAutonomas; not INE's): Asturias, Castilla y
+# León, Extremadura, Galicia.
+CCAA = ['03', '08', '11', '12']
 UA = 'flight-area-planner-build'
 
 
