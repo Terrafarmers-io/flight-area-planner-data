@@ -8,7 +8,7 @@ from the environment (AEMET_API_KEY, a GitHub secret) and is sent only to AEMET,
                               DIR/es/weather/stations.json      (like IPMA's stations.json)
                               DIR/es/weather/observations.json  (like IPMA's observations.json, plus the gust
                                                                  "rajada" and the direction in degrees "dirGraus")
-  es_weather.py forecast DIR  AEMET's forecasts (a rolling refresh, oldest first, ≤ 12 min a run) for one municipality per ~0.35° cell (the most populated seat;
+  es_weather.py forecast DIR  AEMET's forecasts (a rolling refresh, oldest first, ≤ 25 min a run) for one municipality per ~0.35° cell (the most populated seat;
                               municipalities from es_municipalities.json, IGN, CC BY 4.0):
                               DIR/es/weather/places.json        (like IPMA's locations.json; idDistrito 101-104 =
                                                                  Galicia, Asturias, Castilla y León, Extremadura)
@@ -43,7 +43,7 @@ PROVINCES = {
 CELL = 0.35  # degrees: one forecast place per cell
 PLACE_ID = 90_000_000  # + the INE code: never an IPMA globalIdLocal
 KEEP_H = 24
-BUDGET_S = 12 * 60  # forecast refresh time per run
+BUDGET_S = 25 * 60  # forecast refresh time per run
 PAUSE = 1.4  # seconds between AEMET requests (its limit is about 40-50 a minute)
 
 
