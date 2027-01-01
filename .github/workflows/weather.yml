@@ -16,8 +16,11 @@ on:
         description: Only check how AEMET answers (codes and times; the key is never printed)
         type: boolean
         default: false
+  # GitHub drops scheduled runs when it is busy (on 2027-01-01 most hourly runs never started): two slots an hour, so
+  # one missed slot still leaves a run; a run already going makes the next one wait (concurrency), never overlap.
+  # Public repository: these minutes are free.
   schedule:
-    - cron: '41 * * * *'
+    - cron: '11,41 * * * *'
 
 permissions:
   contents: write
