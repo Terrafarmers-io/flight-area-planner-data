@@ -24,8 +24,6 @@ What is published (all built by `.github/workflows/publish.yml`):
   of ANAC's file, outlines simplified to ~2 m) and the protected areas and Natura 2000 sites of the Inventario
   Español del Patrimonio Natural y de la Biodiversidad (IEPNB – MITECO; outlines simplified to ~5 m). Informative
   only: check ENAIRE's official map before flying; temporary restrictions (NOTAMs) are not included.
-- `es/fuel.json`: fuel stations and prices of the four Spanish regions (`scripts/es_fuel.py`, daily), from the
-  Geoportal de Gasolineras of the Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO).
 - `anac/zones.json`: the UAS geographical zones published by ANAC, the Portuguese Civil Aviation Authority
   (https://dnt.anac.pt/), copied unchanged once a day. Informative only: check the official ANAC map before flying.
 
