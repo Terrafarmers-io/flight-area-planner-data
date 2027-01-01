@@ -8,8 +8,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Twice a day: GitHub sometimes drops a scheduled run (the 04:23 one on 2027-01-01). Public repository: free minutes.
   schedule:
-    - cron: '23 4 * * *'
+    - cron: '23 4,16 * * *'
 
 permissions:
   contents: read
