@@ -53,6 +53,9 @@ jobs:
           git clone -q --depth 1 --branch weather "https://github.com/${GITHUB_REPOSITORY}.git" w 2>/dev/null || mkdir -p w
           rm -rf w/.git
       - name: Readings
+        # A hanging source must leave time for the forecasts and the publish (the job stops at 45 minutes).
+        timeout-minutes: 10
+        continue-on-error: true
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
         # Both sources down: keep the previous readings (the page shows their time) and still do the forecasts.
