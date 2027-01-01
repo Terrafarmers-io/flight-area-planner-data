@@ -83,17 +83,22 @@ jobs:
             echo "::warning::Could not build the terrain tiles; logistics points will be suggested without relief."
           fi
       - name: ANAC UAS zones
+        env:
+          ANAC_RELAY_URL: ${{ secrets.ANAC_RELAY_URL }}
         run: |
           mkdir -p site/anac
           ok() { python3 -I -c "import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d.get('features'), list) and d['features']" "$1" 2>/dev/null; }
-          # ANAC's server sometimes refuses (403): try a few times, then keep the copy already published (the
-          # planner shows the date of the data).
+          # ANAC's own server first (the planner shows the date of the data).
+          curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' && ok /tmp/anac.json || rm -f /tmp/anac.json
+          # ANAC refuses GitHub's runners: our Google Apps Script relay (scripts/anac_relay.gs) fetches it from Google's
+          # servers, unchanged. Its URL is the ANAC_RELAY_URL secret (not a key, but it keeps strangers off it).
           for i in 1 2 3; do
-            curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' && ok /tmp/anac.json && break
-            rm -f /tmp/anac.json; sleep 60
+            [ -f /tmp/anac.json ] || [ -z "$ANAC_RELAY_URL" ] && break
+            curl -fsSL -A "$UA" -o /tmp/anac.json "$ANAC_RELAY_URL" && ok /tmp/anac.json && break
+            rm -f /tmp/anac.json; sleep 30
           done
-          # ANAC refuses GitHub's runners: keep the copy already published (here, or the one the planner site carried
-          # before the data site existed).
+          # If all that fails: keep the copy already published (here, or the one the planner site carried before the
+          # data site existed).
           for u in https://terrafarmers-io.github.io/flight-area-planner-data/anac/zones.json https://flight-area-planner.terrafarmers.io/anac/zones.json; do
             [ -f /tmp/anac.json ] && break
             if curl -fsSL -A "$UA" -o /tmp/anac.json "$u" && ok /tmp/anac.json; then
