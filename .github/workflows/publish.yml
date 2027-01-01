@@ -92,9 +92,16 @@ jobs:
             curl -fsSL -A "$UA" -o /tmp/anac.json 'https://dnt.anac.pt/index.php?action=download-json' && ok /tmp/anac.json && break
             rm -f /tmp/anac.json; sleep 60
           done
-          if [ ! -f /tmp/anac.json ] && curl -fsSL -A "$UA" -o /tmp/anac.json "https://terrafarmers-io.github.io/flight-area-planner-data/anac/zones.json" && ok /tmp/anac.json; then
-            echo "::warning::Could not fetch the ANAC UAS zones; keeping the copy already published."
-          fi
+          # ANAC refuses GitHub's runners: keep the copy already published (here, or the one the planner site carried
+          # before the data site existed).
+          for u in https://terrafarmers-io.github.io/flight-area-planner-data/anac/zones.json https://flight-area-planner.terrafarmers.io/anac/zones.json; do
+            [ -f /tmp/anac.json ] && break
+            if curl -fsSL -A "$UA" -o /tmp/anac.json "$u" && ok /tmp/anac.json; then
+              echo "::warning::Could not fetch the ANAC UAS zones; keeping the copy already published ($u)."
+            else
+              rm -f /tmp/anac.json
+            fi
+          done
           if [ -f /tmp/anac.json ] && ok /tmp/anac.json; then
             cp /tmp/anac.json site/anac/zones.json
           else
