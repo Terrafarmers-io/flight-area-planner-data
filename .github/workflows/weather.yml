@@ -52,7 +52,8 @@ jobs:
       - name: Readings
         env:
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
-        run: python3 -I main/scripts/es_weather.py obs w
+        # Both sources down: keep the previous readings (the page shows their time) and still do the forecasts.
+        run: python3 -I main/scripts/es_weather.py obs w || echo "::warning::No new readings; the previous ones stay."
       # Forecasts: every run refreshes the oldest ones for up to 25 minutes (all of them take a few hours: AEMET answers slowly), so each
       # is renewed every few hours; AEMET updates them a few times a day.
       - name: Forecasts
