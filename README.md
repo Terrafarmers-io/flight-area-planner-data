@@ -1,0 +1,1 @@
+Weather of the four Spanish regions for the Flight Area Planner, written every hour by the weather workflow on the main branch. Sources: Agencia Estatal de Meteorología (© AEMET) and MeteoGalicia (Xunta de Galicia).
