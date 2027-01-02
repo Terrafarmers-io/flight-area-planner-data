@@ -36,7 +36,8 @@ jobs:
           echo "REGIONS=$(grep -v '^#' regions.txt | xargs)" >> "$GITHUB_ENV"
           REGIONS=$(grep -v '^#' regions.txt | xargs)
           mkdir -p /tmp/geo
-          for r in $REGIONS; do curl -fsSL -A "$UA" -o "/tmp/geo/$(basename $r).poly" "https://download.geofabrik.de/$r.poly"; done
+          # Geofabrik is sometimes unreachable for a moment: curl retries (also on refused connections).
+          for r in $REGIONS; do curl -fsSL --retry 5 --retry-delay 30 --retry-all-errors -A "$UA" -o "/tmp/geo/$(basename $r).poly" "https://download.geofabrik.de/$r.poly"; done
           # One outline for the terrain tiles: the sections of all the outlines.
           { echo fap; for r in $REGIONS; do sed '1d;$d' "/tmp/geo/$(basename $r).poly"; done; echo END; } > /tmp/geo/all.poly
       - name: Week of the OSM data
